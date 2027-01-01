@@ -1,0 +1,55 @@
+:root{--ink:#001a5a;--blue:#002e82;--line:#d9dfed;--bar:66px;--ancho:min(100%,1440px,calc((100svh - var(--bar)) * 1.44))}
+*{box-sizing:border-box}
+html{scroll-padding-top:var(--bar);background:#f3f5fa;color:var(--ink);font:16px/1.35 'Proxima Soft','Segoe UI',Arial,sans-serif}
+body,h1,h2,h3{margin:0}
+a,button{color:inherit;font:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{display:grid;place-items:center;background:transparent;cursor:pointer;border:0;border-radius:50%;min-width:42px;height:42px;padding:0}
+button:disabled{opacity:.28;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid #f9a72a;outline-offset:1px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lectura,.saltar:not(:focus){position:absolute;overflow:hidden;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px}
+.saltar:focus{position:fixed;top:10px;left:20px;background:white;padding:10px;z-index:4}
+header{background:white;position:sticky;top:0;z-index:3;box-shadow:0 1px 0 #001a5a16}
+.fila{max-width:1440px;padding:0 clamp(12px,3vw,50px);height:var(--bar);margin:auto;display:flex;align-items:center;gap:clamp(14px,3vw,48px)}
+.marca img{width:128px;height:auto;display:block}
+.abrir{display:flex;align-items:center;border:1px solid var(--line);gap:7px;border-radius:32px;font-weight:600;padding:0 16px;height:38px}
+.abrir svg{width:18px}
+.actual{display:flex;align-items:baseline;white-space:nowrap;min-width:0;margin:auto;font-size:15px;letter-spacing:.01em}
+#pagina,.total{font-variant-numeric:tabular-nums;font-weight:650}
+.total{color:#576989;margin-left:.28em}
+#nombre{margin-left:18px;overflow:hidden;text-overflow:ellipsis}
+.mandos{display:flex;align-items:center;gap:4px}
+#motion{background:var(--ink);color:white}
+#motion .play,#motion.parado .pausa{display:none}
+#motion.parado .play{display:block;fill:white}
+#motion .pausa{stroke-width:3}
+#avance{position:absolute;background:var(--blue);height:2px;bottom:0;width:100%;transform-origin:left;transform:scaleX(.041667);transition:transform .2s ease}
+main{width:var(--ancho);min-width:min(100%,720px);margin:0 auto;background:white;box-shadow:0 0 0 1px #001a5a08}
+section{aspect-ratio:36/25;position:relative;isolation:isolate;overflow:hidden;background:#f9f9fc}
+section#portada{aspect-ratio:4/3}
+section picture,section img,section video{display:block;position:absolute;width:100%;height:100%;inset:0;object-fit:contain}
+section video{opacity:0;transition:opacity .16s linear}
+section video.listo{opacity:1}
+footer{background:var(--ink);color:white;font-size:14px}
+footer .fila{justify-content:space-between;height:84px}
+footer a{font-weight:600;padding:10px 0}
+footer span{font-weight:400}
+footer a:hover{text-decoration:underline;text-underline-offset:4px}
+dialog{color:var(--ink);background:white;border:0;border-radius:12px;box-shadow:0 12px 65px #001a5a25;padding:0 28px 28px;width:min(910px,94%);max-height:90svh;overscroll-behavior:contain}
+dialog::backdrop{background:#00133e85}
+html:has(dialog[open]){overflow:hidden}
+.cab{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:white;padding:18px 0 12px;z-index:1}
+h2{font:700 32px/1.2 'Halyard Display','Segoe UI',sans-serif}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:19px 42px}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.085em;color:#4f6283;border-bottom:1px solid var(--line);padding:8px 4px}
+nav a{display:flex;align-items:center;gap:16px;padding:9px 6px;min-height:39px;font-size:15px}
+nav a span{color:#566c91;min-width:20px;font-size:13px;font-variant-numeric:tabular-nums}
+nav a[aria-current]{background:#e9effa;font-weight:700}
+nav a[aria-current] span{color:var(--blue)}
+@media(hover:hover){button:not(:disabled):hover,nav a:hover{background:#edf2fa}#motion:hover{background:var(--blue)}}
+@media(max-width:770px){#nombre{display:none}.fila{gap:10px}.mandos{gap:0}.marca img{width:110px}.actual{font-size:14px}.abrir{padding:0 12px}nav{grid-template-columns:1fr}dialog{padding:0 18px 24px}nav a{min-height:44px}}
+@media(max-width:720px) and (orientation:portrait),(max-aspect-ratio:4/5){main{min-width:0;width:min(100%,810px)}section{aspect-ratio:9/14}section#portada{aspect-ratio:3/4}}
+@media(max-width:520px){:root{--bar:58px}.fila{padding:0 9px;gap:5px}.abrir span{display:none}.abrir{min-width:38px;padding:0;justify-content:center}.abrir svg{width:20px}.actual{font-size:13px}.marca img{width:98px}.mandos button{min-width:38px;height:38px}footer{font-size:13px}footer .fila{padding:0 16px}}
+@media(max-width:355px){.marca img{width:78px}.fila{padding:0 6px}.mandos button{min-width:34px;height:34px}.total{display:none}footer span{display:none}}
+@media(prefers-reduced-motion:reduce){section video,#avance{transition:none}}
+
